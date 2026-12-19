@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+body {
+  background: #f4f6f8;
+  color: #172033;
+  font-family: var(--font-geist-sans), "Malgun Gothic", sans-serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}

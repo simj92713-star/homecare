@@ -1,0 +1,5 @@
+-- Local development only. Do not run this against production.
+-- After an owner signs up, price items can be inserted for that organization_id.
+-- Example:
+-- insert into public.price_items (organization_id, name, unit, base_price)
+-- values ('00000000-0000-0000-0000-000000000000', '벽걸이 에어컨 청소', '대', 80000);
