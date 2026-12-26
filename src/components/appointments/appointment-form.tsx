@@ -115,8 +115,8 @@ export function AppointmentForm({
       <Field label="메모">
         <textarea className={inputClass} name="memo" rows={3} defaultValue={appointment?.memo} />
       </Field>
-      <Button disabled={pending} type="submit" className="w-full sm:w-auto">
-        {pending ? "저장 중" : "예약 저장"}
+      <Button pending={pending} pendingLabel="저장 중" type="submit" className="w-full sm:w-auto">
+        예약 저장
       </Button>
     </form>
   );

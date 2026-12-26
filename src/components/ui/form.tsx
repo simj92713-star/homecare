@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Spinner } from "@/components/ui/loading";
 
 export const inputClass =
   "w-full min-h-12 rounded-xl border border-line bg-white px-4 py-3 text-base text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
@@ -24,9 +25,15 @@ export function Field({
 export function Button({
   variant = "primary",
   className = "",
+  pending = false,
+  pendingLabel,
+  disabled,
+  children,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "danger";
+  pending?: boolean;
+  pendingLabel?: string;
 }) {
   const styles = {
     primary: "bg-brand text-white hover:bg-brand-dark",
@@ -36,9 +43,14 @@ export function Button({
 
   return (
     <button
-      className={`inline-flex min-h-12 items-center justify-center rounded-xl px-4 py-2 text-base font-semibold disabled:opacity-50 ${styles} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-2 text-base font-semibold disabled:cursor-wait disabled:opacity-70 ${styles} ${className}`}
+      disabled={disabled || pending}
+      aria-busy={pending}
       {...props}
-    />
+    >
+      {pending ? <Spinner className="h-5 w-5" /> : null}
+      {pending && pendingLabel ? pendingLabel : children}
+    </button>
   );
 }
 

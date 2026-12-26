@@ -232,8 +232,14 @@ export function QuoteEditor({
           <p className="text-xl font-bold text-ink">합계 {formatWon(preview.totalAmount)}</p>
         )}
       </div>
-      <Button disabled={pending || selectable.length === 0} type="submit" className="w-full sm:w-auto">
-        {pending ? "저장 중" : "견적 저장"}
+      <Button
+        disabled={selectable.length === 0}
+        pending={pending}
+        pendingLabel="저장 중"
+        type="submit"
+        className="w-full sm:w-auto"
+      >
+        견적 저장
       </Button>
     </form>
   );

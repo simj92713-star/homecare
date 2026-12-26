@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarIcon, HomeIcon, InboxIcon, SettingsIcon } from "@/components/ui/icons";
+import { LinkPendingSwap } from "@/components/ui/link-pending";
+import { Spinner } from "@/components/ui/loading";
 
 const links = [
   { href: "/dashboard", label: "오늘 업무", icon: HomeIcon },
@@ -31,7 +33,10 @@ export function AppNav() {
                     : "text-muted hover:bg-page hover:text-ink"
                 }`}
               >
-                <Icon className="h-6 w-6 md:h-5 md:w-5" />
+                <LinkPendingSwap
+                  idle={<Icon className="h-6 w-6 md:h-5 md:w-5" />}
+                  busy={<Spinner className="h-6 w-6 md:h-5 md:w-5" />}
+                />
                 {link.label}
               </Link>
             </li>

@@ -1,5 +1,6 @@
 import { PlusIcon, SearchIcon } from "@/components/ui/icons";
 import { EmptyState, ListCard, PageHeader, PrimaryLink, StatusBadge } from "@/components/ui/page";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { listInquiries } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/utils/format";
@@ -45,12 +46,9 @@ export default async function InquiriesPage({
             placeholder="고객명 또는 전화번호"
           />
         </label>
-        <button
-          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-white px-5 text-base font-semibold text-ink hover:bg-page"
-          type="submit"
-        >
+        <SubmitButton variant="secondary" pendingLabel="검색 중">
           검색
-        </button>
+        </SubmitButton>
       </form>
       {inquiries.length === 0 ? (
         <EmptyState>표시할 문의가 없습니다. 새 문의를 등록해 주세요.</EmptyState>

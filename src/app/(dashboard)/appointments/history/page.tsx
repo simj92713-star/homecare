@@ -1,4 +1,5 @@
-import { Button, Field, inputClass } from "@/components/ui/form";
+import { Field, inputClass } from "@/components/ui/form";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, EmptyState, ListCard, PageHeader, SecondaryLink } from "@/components/ui/page";
 import { listAppointmentLookup, listMembers } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
@@ -89,9 +90,9 @@ export default async function AppointmentLookupPage({
           <input className={inputClass} type="date" name="to" defaultValue={toDate} />
         </Field>
         <div className="md:col-span-2">
-          <Button type="submit" className="w-full sm:w-auto">
+          <SubmitButton pendingLabel="조회 중" className="w-full sm:w-auto">
             조회
-          </Button>
+          </SubmitButton>
         </div>
       </form>
 

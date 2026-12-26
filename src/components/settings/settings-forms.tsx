@@ -49,8 +49,8 @@ export function OrganizationForm({
       <Field label="업체 연락처">
         <input className={inputClass} name="businessPhone" defaultValue={businessPhone} />
       </Field>
-      <Button disabled={pending} type="submit">
-        {pending ? "저장 중" : "저장"}
+      <Button pending={pending} pendingLabel="저장 중" type="submit">
+        저장
       </Button>
     </form>
   );
@@ -65,6 +65,7 @@ export function PriceManager({
 }) {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
   async function save(payload: {
     id?: string;
@@ -74,12 +75,14 @@ export function PriceManager({
     isActive?: boolean;
   }) {
     setError("");
+    setPending(true);
     const response = await fetch(payload.id ? `/api/price-items/${payload.id}` : "/api/price-items", {
       method: payload.id ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
     const body = await response.json().catch(() => ({}));
+    setPending(false);
     if (!response.ok) {
       setError(body.error ?? "단가표를 저장하지 못했습니다.");
       return;
@@ -108,7 +111,9 @@ export function PriceManager({
           <input className={inputClass} name="name" placeholder="항목명" required />
           <input className={inputClass} name="unit" placeholder="단위" defaultValue="대" required />
           <input className={inputClass} name="basePrice" type="number" min={0} step={1} placeholder="기본 가격" required />
-          <Button type="submit">항목 추가</Button>
+          <Button pending={pending} pendingLabel="추가 중" type="submit">
+            항목 추가
+          </Button>
         </form>
       ) : (
         <p className="text-base text-muted">단가표 변경은 업체 대표만 할 수 있습니다.</p>
@@ -140,15 +145,19 @@ export function PriceManager({
                   사용
                 </label>
                 <div className="flex gap-2">
-                  <Button type="submit" variant="secondary">
+                  <Button pending={pending} pendingLabel="수정 중" type="submit" variant="secondary">
                     수정
                   </Button>
                   <Button
                     type="button"
                     variant="danger"
+                    pending={pending}
+                    pendingLabel="삭제 중"
                     onClick={async () => {
+                      setPending(true);
                       const response = await fetch(`/api/price-items/${item.id}`, { method: "DELETE" });
                       const body = await response.json().catch(() => ({}));
+                      setPending(false);
                       if (!response.ok) {
                         setError(body.error ?? "단가 항목을 삭제하지 못했습니다.");
                         return;

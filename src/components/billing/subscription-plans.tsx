@@ -12,6 +12,7 @@ import {
   type PlanId,
 } from "@/lib/billing/plans";
 import type { PublicSubscription } from "@/lib/billing/subscription";
+import { Spinner } from "@/components/ui/loading";
 import { formatDateTime, formatWon } from "@/lib/utils/format";
 
 type SubscriptionPlansProps = {
@@ -140,12 +141,13 @@ export function SubscriptionPlans({
             <button
               type="button"
               disabled={pending}
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line px-4 text-base font-semibold text-ink hover:bg-page disabled:cursor-not-allowed"
+              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-line px-4 text-base font-semibold text-ink hover:bg-page disabled:cursor-wait disabled:opacity-70"
               onClick={() => {
                 void cancelSubscription();
               }}
             >
-              구독 해지
+              {pending ? <Spinner className="h-5 w-5" /> : null}
+              {pending ? "해지 중" : "구독 해지"}
             </button>
           ) : null}
         </section>
@@ -271,12 +273,13 @@ export function SubscriptionPlans({
           <button
             type="button"
             disabled={pending}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-muted"
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-dark disabled:cursor-wait disabled:bg-muted"
             onClick={() => {
               void startBillingAuth();
             }}
           >
-            {pending ? "카드 등록창을 여는 중..." : `${plan.name} 정기 구독 시작`}
+            {pending ? <Spinner className="h-5 w-5" /> : null}
+            {pending ? "카드 등록창을 여는 중" : `${plan.name} 정기 구독 시작`}
           </button>
         ) : (
           <p className="mt-5 rounded-2xl bg-page px-4 py-3 text-base text-muted">

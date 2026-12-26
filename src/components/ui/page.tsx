@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRightIcon } from "@/components/ui/icons";
+import { LinkPending, LinkPendingSwap } from "@/components/ui/link-pending";
+import { Spinner } from "@/components/ui/loading";
 
 export function Card({
   children,
@@ -77,7 +79,7 @@ export function TextLink({
       href={href}
       className="inline-flex min-h-11 items-center gap-1 text-base font-semibold text-brand-dark hover:underline"
     >
-      {children}
+      <LinkPending>{children}</LinkPending>
     </Link>
   );
 }
@@ -94,7 +96,7 @@ export function PrimaryLink({
       href={href}
       className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-dark sm:w-auto"
     >
-      {children}
+      <LinkPending spinnerClassName="h-5 w-5">{children}</LinkPending>
     </Link>
   );
 }
@@ -111,7 +113,7 @@ export function SecondaryLink({
       href={href}
       className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 text-base font-semibold text-ink hover:bg-page sm:w-auto"
     >
-      {children}
+      <LinkPending spinnerClassName="h-5 w-5">{children}</LinkPending>
     </Link>
   );
 }
@@ -129,7 +131,10 @@ export function ListCard({
       className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(27,42,36,0.04)] hover:border-brand/40"
     >
       <div className="min-w-0 flex-1">{children}</div>
-      <ChevronRightIcon className="h-5 w-5 shrink-0 text-muted" />
+      <LinkPendingSwap
+        idle={<ChevronRightIcon className="h-5 w-5 shrink-0 text-muted" />}
+        busy={<Spinner className="h-5 w-5 shrink-0 text-brand" />}
+      />
     </Link>
   );
 }
@@ -157,7 +162,10 @@ export function MenuLink({
         <span className="block text-lg font-semibold text-ink">{title}</span>
         <span className="block text-sm text-muted">{description}</span>
       </span>
-      <ChevronRightIcon className="h-5 w-5 text-muted" />
+      <LinkPendingSwap
+        idle={<ChevronRightIcon className="h-5 w-5 text-muted" />}
+        busy={<Spinner className="h-5 w-5 text-brand" />}
+      />
     </Link>
   );
 }

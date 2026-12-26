@@ -68,8 +68,8 @@ export function PhotoUploader({
         multiple
         className="block w-full text-base"
       />
-      <Button disabled={pending} type="submit" variant="secondary">
-        {pending ? "업로드 중" : "사진 추가"}
+      <Button pending={pending} pendingLabel="업로드 중" type="submit" variant="secondary">
+        사진 추가
       </Button>
     </form>
   );

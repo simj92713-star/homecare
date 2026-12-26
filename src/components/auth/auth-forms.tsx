@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button, Field, inputClass } from "@/components/ui/form";
+import { LoadingOverlay } from "@/components/ui/loading";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 
 function authMessage(message: string) {
@@ -37,8 +38,8 @@ export function LoginForm() {
           email: String(form.get("email") ?? ""),
           password: String(form.get("password") ?? ""),
         });
-        setPending(false);
         if (signInError) {
+          setPending(false);
           setError(authMessage(signInError.message));
           return;
         }
@@ -46,6 +47,7 @@ export function LoginForm() {
         router.refresh();
       }}
     >
+      {pending ? <LoadingOverlay label="로그인 중" /> : null}
       {error ? <Alert>{error}</Alert> : null}
       <Field label="이메일">
         <input className={inputClass} name="email" type="email" required autoComplete="email" />
@@ -53,8 +55,8 @@ export function LoginForm() {
       <Field label="비밀번호">
         <input className={inputClass} name="password" type="password" required autoComplete="current-password" />
       </Field>
-      <Button disabled={pending} className="w-full" type="submit">
-        {pending ? "로그인 중" : "로그인"}
+      <Button pending={pending} pendingLabel="로그인 중" className="w-full" type="submit">
+        로그인
       </Button>
       <p className="text-base text-muted">
         <Link className="font-semibold text-brand-dark underline" href="/signup">
@@ -97,8 +99,8 @@ export function SignupForm() {
             },
           },
         });
-        setPending(false);
         if (signUpError) {
+          setPending(false);
           setError(authMessage(signUpError.message));
           return;
         }
@@ -107,9 +109,11 @@ export function SignupForm() {
           router.refresh();
           return;
         }
+        setPending(false);
         setNotice("가입 메일을 확인해 주세요. 인증 후 로그인하면 업체가 준비되어 있습니다.");
       }}
     >
+      {pending ? <LoadingOverlay label="가입 처리 중" /> : null}
       {error ? <Alert>{error}</Alert> : null}
       {notice ? <p className="rounded-xl bg-brand-soft px-4 py-3 text-base text-brand-dark">{notice}</p> : null}
       <Field label="이메일">
@@ -127,8 +131,8 @@ export function SignupForm() {
       <Field label="업체 연락처">
         <input className={inputClass} name="businessPhone" />
       </Field>
-      <Button disabled={pending} className="w-full" type="submit">
-        {pending ? "가입 중" : "계정 만들기"}
+      <Button pending={pending} pendingLabel="가입 중" className="w-full" type="submit">
+        계정 만들기
       </Button>
       <p className="text-base">
         <Link className="font-semibold text-brand-dark underline" href="/login">
@@ -146,6 +150,7 @@ export function ResetPasswordForm() {
 
   return (
     <div className="space-y-8">
+      {pending ? <LoadingOverlay label="처리 중" /> : null}
       <form
         className="space-y-4"
         onSubmit={async (event) => {
@@ -172,7 +177,7 @@ export function ResetPasswordForm() {
         <Field label="이메일">
           <input className={inputClass} name="email" type="email" required />
         </Field>
-        <Button disabled={pending} type="submit">
+        <Button pending={pending} pendingLabel="메일 보내는 중" type="submit">
           재설정 메일 보내기
         </Button>
       </form>
@@ -199,7 +204,7 @@ export function ResetPasswordForm() {
         <Field label="새 비밀번호">
           <input className={inputClass} name="password" type="password" minLength={6} required />
         </Field>
-        <Button disabled={pending} type="submit" variant="secondary">
+        <Button pending={pending} pendingLabel="저장 중" type="submit" variant="secondary">
           새 비밀번호 저장
         </Button>
       </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
+import { PageLoading } from "@/components/ui/loading";
 import { formatDate, formatWon } from "@/lib/utils/format";
 import type { Quote } from "@/types/domain";
 
@@ -36,7 +37,7 @@ export default function QuotePrintPage({ params }: { params: Promise<{ id: strin
   }, [id]);
 
   if (error) return <p className="text-base text-red-700">{error}</p>;
-  if (!data) return <p className="text-base">견적서를 준비하고 있습니다.</p>;
+  if (!data) return <PageLoading label="견적서를 준비하고 있습니다" />;
 
   return (
     <article className="mx-auto max-w-3xl rounded-2xl border border-line bg-white p-6 text-ink">
