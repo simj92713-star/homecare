@@ -139,6 +139,13 @@ export function SignupForm() {
           로그인
         </Link>
       </p>
+      <p className="text-base text-muted">
+        유료 구독 전에{" "}
+        <Link className="font-semibold text-brand-dark underline" href="/refund">
+          환불 정책
+        </Link>
+        을 확인해 주세요.
+      </p>
     </form>
   );
 }

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/update-session";
 
 const authPaths = ["/login", "/signup", "/reset-password"];
+const publicPaths = ["/", "/refund"];
 
 export async function proxy(request: NextRequest) {
   if (
@@ -14,7 +15,7 @@ export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
   const isAuthPage = authPaths.some((path) => pathname.startsWith(path));
-  const isPublicPage = pathname === "/" || isAuthPage;
+  const isPublicPage = publicPaths.includes(pathname) || isAuthPage;
 
   if (!user && pathname.startsWith("/api")) {
     return response;

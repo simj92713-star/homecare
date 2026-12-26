@@ -85,6 +85,11 @@ export default function HomePage() {
           처음에는 문의 3건까지 무료입니다. 더 쓰려면 PRO는 월 19,900원, 무제한은 월
           49,000원입니다.
         </p>
+        <p className="mt-3">
+          <Link href="/refund" className="text-base font-semibold text-brand-dark underline">
+            환불 정책
+          </Link>
+        </p>
       </section>
     </main>
   );

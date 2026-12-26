@@ -1,6 +1,7 @@
 "use client";
 
 import { loadTossPayments } from "@tosspayments/tosspayments-sdk";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   billedAmount,
@@ -328,7 +329,11 @@ export function SubscriptionPlans({
         ) : (
           <p className="mt-3 text-center text-sm text-muted">
             토스 정기결제 카드 등록창이 열립니다. 등록이 끝나면 첫 구독 금액이 결제되고, 이후에는
-            같은 카드로 자동 청구됩니다.
+            같은 카드로 자동 청구됩니다.{" "}
+            <Link href="/refund" className="font-semibold text-brand-dark underline">
+              환불 정책
+            </Link>
+            을 확인한 뒤 진행해 주세요.
           </p>
         )}
       </section>
