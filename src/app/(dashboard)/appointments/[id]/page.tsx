@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { AppointmentForm } from "@/components/appointments/appointment-form";
+import { MapPinIcon } from "@/components/ui/icons";
+import { Card, PageHeader, StatusBadge } from "@/components/ui/page";
 import { listAppointments, listMembers } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { appointmentStatusLabels } from "@/types/domain";
@@ -16,14 +18,18 @@ export default async function AppointmentPage({
   const members = await listMembers(supabase);
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">{appointment.customerName}</h1>
-        <p className="text-sm text-slate-600">
-          {appointment.address} · {appointmentStatusLabels[appointment.status]}
+    <div className="space-y-5">
+      <PageHeader title={appointment.customerName} />
+      <Card>
+        <StatusBadge tone={appointment.status === "cancelled" ? "danger" : "brand"}>
+          {appointmentStatusLabels[appointment.status]}
+        </StatusBadge>
+        <p className="mt-3 flex items-start gap-2 text-base text-muted">
+          <MapPinIcon className="mt-1 h-5 w-5 shrink-0 text-brand" />
+          {appointment.address}
         </p>
-      </div>
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      </Card>
+      <Card>
         <AppointmentForm
           inquiryId={appointment.inquiryId}
           quoteId={appointment.quoteId}
@@ -31,7 +37,7 @@ export default async function AppointmentPage({
           appointment={appointment}
           defaultAssigneeId={appointment.assignedUserId}
         />
-      </div>
+      </Card>
     </div>
   );
 }

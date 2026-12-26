@@ -1,4 +1,5 @@
 import { PriceManager } from "@/components/settings/settings-forms";
+import { PageHeader } from "@/components/ui/page";
 import { canManagePriceList } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { listPriceItems } from "@/lib/data/queries";
@@ -10,8 +11,8 @@ export default async function PricesPage() {
   const items = await listPriceItems(auth.supabase);
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">단가표</h1>
+    <div className="space-y-5">
+      <PageHeader title="단가표" description="견적 작성에 사용할 작업 항목입니다." />
       <PriceManager items={items} canEdit={canManagePriceList(auth.profile.role)} />
     </div>
   );

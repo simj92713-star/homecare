@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Button, Field, inputClass } from "@/components/ui/form";
+import { Card, EmptyState, ListCard, PageHeader, SecondaryLink } from "@/components/ui/page";
 import { listAppointmentLookup, listMembers } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { formatDate, formatDateTime, seoulDateInputValue } from "@/lib/utils/format";
@@ -56,20 +56,14 @@ export default async function AppointmentLookupPage({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">예약 조회</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            회원과 날짜로 어떤 예약이 있었는지 찾아봅니다.
-          </p>
-        </div>
-        <Link href="/appointments" className="text-sm text-sky-800">
-          예약 목록
-        </Link>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="예약 조회"
+        description="회원과 날짜로 어떤 예약이 있었는지 찾아봅니다."
+        action={<SecondaryLink href="/appointments">예약 목록</SecondaryLink>}
+      />
 
-      <form className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 md:grid-cols-2">
+      <form className="grid gap-4 rounded-2xl border border-line bg-white p-5 md:grid-cols-2">
         <Field label="회원">
           <select className={inputClass} name="member" defaultValue={userId}>
             <option value="">전체 회원</option>
@@ -95,12 +89,14 @@ export default async function AppointmentLookupPage({
           <input className={inputClass} type="date" name="to" defaultValue={toDate} />
         </Field>
         <div className="md:col-span-2">
-          <Button type="submit">조회</Button>
+          <Button type="submit" className="w-full sm:w-auto">
+            조회
+          </Button>
         </div>
       </form>
 
       {lookup.source === "appointments" ? (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-base text-amber-900">
           지금은 예약 목록 기준으로 조회합니다. 회원별 등록 기록을 쓰려면 Supabase에
           appointment_events 테이블과 appointments.created_by, appointments.appointment_date
           컬럼을 적용해 주세요.
@@ -108,44 +104,42 @@ export default async function AppointmentLookupPage({
       ) : null}
 
       {lookup.items.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-500">
-          조건에 맞는 예약이 없습니다. 회원이나 날짜를 바꿔 다시 조회해 주세요.
-        </p>
+        <EmptyState>조건에 맞는 예약이 없습니다. 회원이나 날짜를 바꿔 다시 조회해 주세요.</EmptyState>
       ) : (
         <>
-          <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="mb-3 text-sm font-medium text-slate-500">회원별 건수</h2>
+          <Card>
+            <h2 className="mb-3 text-lg font-bold">회원별 건수</h2>
             <ul className="grid gap-2 md:grid-cols-2">
               {[...memberCounts.entries()].map(([id, item]) => (
-                <li key={id} className="flex items-center justify-between text-sm">
+                <li key={id} className="flex items-center justify-between rounded-xl bg-page px-4 py-3 text-base">
                   <span>{item.name}</span>
-                  <span className="font-medium">{item.count}건</span>
+                  <span className="font-bold">{item.count}건</span>
                 </li>
               ))}
             </ul>
-          </section>
+          </Card>
           {[...groups.entries()].map(([day, items]) => (
-            <section key={day} className="space-y-2">
-              <h2 className="text-sm font-medium text-slate-500">{formatDate(day)}</h2>
-              <ul className="space-y-2">
+            <section key={day} className="space-y-3">
+              <h2 className="text-lg font-bold">{formatDate(day)}</h2>
+              <ul className="space-y-3">
                 {items.map((item) => (
-                  <li key={item.id} className="rounded-xl border border-slate-200 bg-white p-4">
-                    <Link href={`/appointments/${item.appointmentId}`}>
-                      <p className="font-medium">
+                  <li key={item.id}>
+                    <ListCard href={`/appointments/${item.appointmentId}`}>
+                      <p className="text-lg font-semibold">
                         {item.userName} · {item.actionLabel}
                       </p>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-base text-muted">
                         {item.customerName} · {item.phone} · 담당 {item.assignedUserName}
                       </p>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-base text-muted">
                         {item.address} · {formatDateTime(item.startAt)}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-sm text-muted">
                         {lookup.source === "history"
                           ? `기록 시각 ${formatDateTime(item.occurredAt)}`
                           : item.statusLabel}
                       </p>
-                    </Link>
+                    </ListCard>
                   </li>
                 ))}
               </ul>

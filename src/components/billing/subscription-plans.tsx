@@ -92,28 +92,28 @@ export function SubscriptionPlans({
   return (
     <div className="mx-auto max-w-3xl">
       <div className="text-center">
-        <p className="text-sm font-medium text-sky-800">정기 구독</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
+        <p className="text-base font-semibold text-brand-dark">정기 구독</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
           요금제를 선택하세요
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-base text-muted">
           카드를 한 번 등록하면 선택한 주기마다 자동으로 결제됩니다.
         </p>
       </div>
 
       {subscription && activePlan ? (
-        <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-6">
-          <h2 className="text-base font-semibold text-slate-900">현재 구독</h2>
-          <dl className="mt-4 space-y-3 text-sm">
+        <section className="mt-6 rounded-2xl border border-line bg-white p-6">
+          <h2 className="text-lg font-bold text-ink">현재 구독</h2>
+          <dl className="mt-4 space-y-3 text-base">
             <div className="flex justify-between gap-4">
-              <dt className="text-slate-500">요금제</dt>
-              <dd className="font-medium text-slate-900">
+              <dt className="text-muted">요금제</dt>
+              <dd className="font-semibold text-ink">
                 {activePlan.name} · {subscription.period === "yearly" ? "연간" : "월간"}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-slate-500">상태</dt>
-              <dd className="font-medium text-slate-900">
+              <dt className="text-muted">상태</dt>
+              <dd className="font-semibold text-ink">
                 {subscription.status === "active"
                   ? "이용 중"
                   : subscription.status === "past_due"
@@ -122,16 +122,16 @@ export function SubscriptionPlans({
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-slate-500">등록 카드</dt>
-              <dd className="font-medium text-slate-900">
+              <dt className="text-muted">등록 카드</dt>
+              <dd className="font-semibold text-ink">
                 {subscription.cardCompany || "카드"} {subscription.cardNumber}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-slate-500">
+              <dt className="text-muted">
                 {subscription.status === "cancelled" ? "이용 종료 예정" : "다음 결제일"}
               </dt>
-              <dd className="font-medium text-slate-900">
+              <dd className="font-semibold text-ink">
                 {formatDateTime(subscription.nextBillingAt)}
               </dd>
             </div>
@@ -140,7 +140,7 @@ export function SubscriptionPlans({
             <button
               type="button"
               disabled={pending}
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed"
+              className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line px-4 text-base font-semibold text-ink hover:bg-page disabled:cursor-not-allowed"
               onClick={() => {
                 void cancelSubscription();
               }}
@@ -153,7 +153,7 @@ export function SubscriptionPlans({
 
       <div className="mt-8 flex justify-center">
         <div
-          className="inline-flex rounded-full bg-slate-100 p-1"
+          className="inline-flex rounded-full bg-brand-soft p-1"
           role="tablist"
           aria-label="결제 주기"
         >
@@ -170,8 +170,8 @@ export function SubscriptionPlans({
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                className={`min-h-10 rounded-full px-5 text-sm font-medium ${
-                  selected ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"
+                className={`min-h-12 rounded-full px-5 text-base font-semibold ${
+                  selected ? "bg-white text-ink shadow-sm" : "text-muted"
                 }`}
                 onClick={() => {
                   setPeriod(value);
@@ -180,7 +180,7 @@ export function SubscriptionPlans({
               >
                 {label}
                 {value === "yearly" ? (
-                  <span className="ml-2 text-xs font-semibold text-sky-800">2개월 무료</span>
+                  <span className="ml-2 text-sm font-semibold text-brand-dark">2개월 무료</span>
                 ) : null}
               </button>
             );
@@ -201,37 +201,37 @@ export function SubscriptionPlans({
                 setPlanId(item.id);
                 setError("");
               }}
-              className={`rounded-3xl border bg-white p-6 text-left transition ${
+              className={`rounded-2xl border bg-white p-6 text-left transition ${
                 selected
-                  ? "border-sky-700 shadow-[0_0_0_1px_#0369a1]"
-                  : "border-slate-200 hover:border-slate-300"
+                  ? "border-brand shadow-[0_0_0_1px_#1f7a62]"
+                  : "border-line hover:border-brand/40"
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-lg font-semibold text-slate-900">{item.name}</p>
-                  <p className="mt-1 text-sm text-slate-500">{item.usageLabel}</p>
+                  <p className="text-xl font-bold text-ink">{item.name}</p>
+                  <p className="mt-1 text-base text-muted">{item.usageLabel}</p>
                 </div>
                 <span
                   className={`mt-1 h-5 w-5 rounded-full border ${
-                    selected ? "border-[6px] border-sky-700" : "border-slate-300"
+                    selected ? "border-[6px] border-brand" : "border-line"
                   }`}
                   aria-hidden
                 />
               </div>
-              <p className="mt-6 text-3xl font-semibold tracking-tight text-slate-900">
+              <p className="mt-6 text-3xl font-bold tracking-tight text-ink">
                 {formatWon(monthly)}
-                <span className="ml-1 text-base font-normal text-slate-500">/월</span>
+                <span className="ml-1 text-base font-normal text-muted">/월</span>
               </p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-base text-muted">
                 {period === "yearly"
                   ? `연 ${formatWon(item.yearlyPrice)} 자동 청구`
                   : "매월 자동 청구"}
               </p>
-              <ul className="mt-5 space-y-2 text-sm text-slate-700">
+              <ul className="mt-5 space-y-2 text-base text-ink">
                 {item.features.map((feature) => (
                   <li key={feature} className="flex gap-2">
-                    <span className="text-sky-700" aria-hidden>
+                    <span className="text-brand" aria-hidden>
                       ✓
                     </span>
                     <span>{feature}</span>
@@ -243,35 +243,35 @@ export function SubscriptionPlans({
         })}
       </div>
 
-      <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">정기결제 요약</h2>
-        <dl className="mt-4 space-y-3 text-sm">
+      <section className="mt-6 rounded-2xl border border-line bg-white p-6">
+        <h2 className="text-lg font-bold text-ink">정기결제 요약</h2>
+        <dl className="mt-4 space-y-3 text-base">
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">요금제</dt>
-            <dd className="font-medium text-slate-900">
+            <dt className="text-muted">요금제</dt>
+            <dd className="font-semibold text-ink">
               {plan.name} · {plan.usageLabel}
             </dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">결제 주기</dt>
-            <dd className="font-medium text-slate-900">
+            <dt className="text-muted">결제 주기</dt>
+            <dd className="font-semibold text-ink">
               {period === "yearly" ? "연간 자동 갱신" : "월간 자동 갱신"}
             </dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">다음 결제일</dt>
-            <dd className="font-medium text-slate-900">{nextChargeLabel || "-"}</dd>
+            <dt className="text-muted">다음 결제일</dt>
+            <dd className="font-semibold text-ink">{nextChargeLabel || "-"}</dd>
           </div>
-          <div className="flex justify-between gap-4 border-t border-slate-100 pt-3">
-            <dt className="text-slate-500">오늘 첫 결제 금액</dt>
-            <dd className="text-lg font-semibold text-slate-900">{formatWon(amount)}</dd>
+          <div className="flex justify-between gap-4 border-t border-line pt-3">
+            <dt className="text-muted">오늘 첫 결제 금액</dt>
+            <dd className="text-xl font-bold text-ink">{formatWon(amount)}</dd>
           </div>
         </dl>
         {canSubscribe ? (
           <button
             type="button"
             disabled={pending}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-sky-700 px-4 text-sm font-semibold text-white hover:bg-sky-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-muted"
             onClick={() => {
               void startBillingAuth();
             }}
@@ -279,16 +279,16 @@ export function SubscriptionPlans({
             {pending ? "카드 등록창을 여는 중..." : `${plan.name} 정기 구독 시작`}
           </button>
         ) : (
-          <p className="mt-5 rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+          <p className="mt-5 rounded-2xl bg-page px-4 py-3 text-base text-muted">
             구독 결제는 대표자만 진행할 수 있습니다.
           </p>
         )}
         {error ? (
-          <p className="mt-3 text-center text-sm text-red-700" role="alert">
+          <p className="mt-3 text-center text-base text-red-700" role="alert">
             {error}
           </p>
         ) : (
-          <p className="mt-3 text-center text-xs text-slate-500">
+          <p className="mt-3 text-center text-sm text-muted">
             토스 정기결제 카드 등록창이 열립니다. 등록이 끝나면 첫 구독 금액이 결제되고, 이후에는
             같은 카드로 자동 청구됩니다.
           </p>

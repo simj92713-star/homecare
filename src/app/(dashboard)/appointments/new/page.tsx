@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { AppointmentForm } from "@/components/appointments/appointment-form";
+import { Card, PageHeader } from "@/components/ui/page";
 import { getQuote, listMembers } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -21,19 +22,19 @@ export default async function NewAppointmentPage({
   const members = await listMembers(supabase);
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">예약 등록</h1>
-      <p className="text-sm text-slate-600">
-        {result.customer?.name} · {result.customer?.address}
-      </p>
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="space-y-5">
+      <PageHeader
+        title="예약 등록"
+        description={`${result.customer?.name ?? "고객"} · ${result.customer?.address ?? ""}`}
+      />
+      <Card>
         <AppointmentForm
           inquiryId={inquiryId}
           quoteId={quoteId}
           members={members}
           defaultAssigneeId={user?.id ?? members[0]?.id ?? ""}
         />
-      </div>
+      </Card>
     </div>
   );
 }

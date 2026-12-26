@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
+@theme {
+  --color-page: #f3f7f4;
+  --color-ink: #1b2a24;
+  --color-muted: #4d6158;
+  --color-line: #d5e3dc;
+  --color-brand: #1f7a62;
+  --color-brand-dark: #176350;
+  --color-brand-soft: #e7f4ef;
+  --font-sans: var(--font-noto-sans-kr), "Malgun Gothic", sans-serif;
+}
+
+html {
+  font-size: 17px;
+}
+
 body {
-  background: #f4f6f8;
-  color: #172033;
-  font-family: var(--font-geist-sans), "Malgun Gothic", sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
 }
 
 @media print {

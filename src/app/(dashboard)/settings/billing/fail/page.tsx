@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Card, PrimaryLink } from "@/components/ui/page";
 import { requireUser } from "@/lib/auth/session";
 
 function firstParam(value: string | string[] | undefined) {
@@ -19,16 +19,13 @@ export default async function BillingFailPage({
   const code = firstParam(params.code);
 
   return (
-    <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-6 text-center">
-      <h1 className="text-2xl font-semibold text-slate-900">정기 구독을 시작하지 못했습니다</h1>
-      <p className="mt-3 text-sm text-slate-600">{message}</p>
-      {code ? <p className="mt-2 text-xs text-slate-500">{code}</p> : null}
-      <Link
-        href="/settings/billing"
-        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-sky-700 px-5 text-sm font-semibold text-white hover:bg-sky-800"
-      >
-        구독 결제로 돌아가기
-      </Link>
-    </div>
+    <Card className="mx-auto max-w-lg text-center">
+      <h1 className="text-2xl font-bold text-ink">정기 구독을 시작하지 못했습니다</h1>
+      <p className="mt-3 text-base text-muted">{message}</p>
+      {code ? <p className="mt-2 text-sm text-muted">{code}</p> : null}
+      <div className="mt-6 flex justify-center">
+        <PrimaryLink href="/settings/billing">구독 결제로 돌아가기</PrimaryLink>
+      </div>
+    </Card>
   );
 }

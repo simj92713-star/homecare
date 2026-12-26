@@ -18,7 +18,7 @@ export function PhotoUploader({
   const remaining = MAX_PHOTOS_PER_INQUIRY - currentCount;
 
   if (remaining <= 0) {
-    return <p className="text-sm text-slate-500">사진은 문의당 10장까지 첨부할 수 있습니다.</p>;
+    return <p className="text-base text-muted">사진은 문의당 10장까지 첨부할 수 있습니다.</p>;
   }
 
   return (
@@ -66,7 +66,7 @@ export function PhotoUploader({
         type="file"
         accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
         multiple
-        className="block w-full text-sm"
+        className="block w-full text-base"
       />
       <Button disabled={pending} type="submit" variant="secondary">
         {pending ? "업로드 중" : "사진 추가"}

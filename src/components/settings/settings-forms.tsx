@@ -92,7 +92,7 @@ export function PriceManager({
       {error ? <Alert>{error}</Alert> : null}
       {canEdit ? (
         <form
-          className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 md:grid-cols-4"
+          className="grid gap-3 rounded-2xl border border-line bg-white p-5 md:grid-cols-4"
           onSubmit={async (event) => {
             event.preventDefault();
             const form = event.currentTarget;
@@ -111,12 +111,12 @@ export function PriceManager({
           <Button type="submit">항목 추가</Button>
         </form>
       ) : (
-        <p className="text-sm text-slate-600">단가표 변경은 업체 대표만 할 수 있습니다.</p>
+        <p className="text-base text-muted">단가표 변경은 업체 대표만 할 수 있습니다.</p>
       )}
       <ul className="space-y-3">
-        {items.length === 0 ? <li className="text-sm text-slate-500">등록된 단가 항목이 없습니다.</li> : null}
+        {items.length === 0 ? <li className="text-base text-muted">등록된 단가 항목이 없습니다.</li> : null}
         {items.map((item) => (
-          <li key={item.id} className="rounded-xl border border-slate-200 bg-white p-4">
+          <li key={item.id} className="rounded-2xl border border-line bg-white p-4">
             {canEdit ? (
               <form
                 className="grid gap-3 md:grid-cols-5"
@@ -135,7 +135,7 @@ export function PriceManager({
                 <input className={inputClass} name="name" defaultValue={item.name} required />
                 <input className={inputClass} name="unit" defaultValue={item.unit} required />
                 <input className={inputClass} name="basePrice" type="number" min={0} step={1} defaultValue={item.basePrice} required />
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-12 items-center gap-2 text-base">
                   <input name="isActive" type="checkbox" defaultChecked={item.isActive} />
                   사용
                 </label>

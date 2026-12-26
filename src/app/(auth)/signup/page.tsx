@@ -3,7 +3,7 @@ import { hasSupabaseEnv } from "@/lib/supabase/server";
 
 export default function SignupPage() {
   if (!hasSupabaseEnv()) {
-    return <p className="text-sm text-red-700">Supabase 연결 정보가 없습니다.</p>;
+    return <p className="text-base text-red-700">Supabase 연결 정보가 없습니다.</p>;
   }
   return <SignupForm />;
 }

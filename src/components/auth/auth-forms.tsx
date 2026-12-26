@@ -56,12 +56,12 @@ export function LoginForm() {
       <Button disabled={pending} className="w-full" type="submit">
         {pending ? "로그인 중" : "로그인"}
       </Button>
-      <p className="text-sm text-slate-600">
-        <Link className="underline" href="/signup">
+      <p className="text-base text-muted">
+        <Link className="font-semibold text-brand-dark underline" href="/signup">
           회원가입
         </Link>
         {" · "}
-        <Link className="underline" href="/reset-password">
+        <Link className="font-semibold text-brand-dark underline" href="/reset-password">
           비밀번호 재설정
         </Link>
       </p>
@@ -111,7 +111,7 @@ export function SignupForm() {
       }}
     >
       {error ? <Alert>{error}</Alert> : null}
-      {notice ? <p className="rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-800">{notice}</p> : null}
+      {notice ? <p className="rounded-xl bg-brand-soft px-4 py-3 text-base text-brand-dark">{notice}</p> : null}
       <Field label="이메일">
         <input className={inputClass} name="email" type="email" required />
       </Field>
@@ -130,8 +130,8 @@ export function SignupForm() {
       <Button disabled={pending} className="w-full" type="submit">
         {pending ? "가입 중" : "계정 만들기"}
       </Button>
-      <p className="text-sm">
-        <Link className="underline" href="/login">
+      <p className="text-base">
+        <Link className="font-semibold text-brand-dark underline" href="/login">
           로그인
         </Link>
       </p>
@@ -166,8 +166,9 @@ export function ResetPasswordForm() {
           setNotice("비밀번호 재설정 링크를 이메일로 보냈습니다.");
         }}
       >
+        <h2 className="text-lg font-bold text-ink">재설정 메일 받기</h2>
         {error ? <Alert>{error}</Alert> : null}
-        {notice ? <p className="text-sm text-sky-800">{notice}</p> : null}
+        {notice ? <p className="rounded-xl bg-brand-soft px-4 py-3 text-base text-brand-dark">{notice}</p> : null}
         <Field label="이메일">
           <input className={inputClass} name="email" type="email" required />
         </Field>
@@ -194,6 +195,7 @@ export function ResetPasswordForm() {
           setNotice("비밀번호를 변경했습니다. 로그인해 주세요.");
         }}
       >
+        <h2 className="text-lg font-bold text-ink">메일 링크로 들어온 뒤 새 비밀번호 저장</h2>
         <Field label="새 비밀번호">
           <input className={inputClass} name="password" type="password" minLength={6} required />
         </Field>

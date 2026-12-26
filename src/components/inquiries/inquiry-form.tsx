@@ -126,7 +126,7 @@ export function InquiryForm({
           <input className={inputClass} name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple />
         </Field>
       ) : null}
-      <Button disabled={pending} type="submit">
+      <Button disabled={pending} type="submit" className="w-full sm:w-auto">
         {pending ? "저장 중" : "저장"}
       </Button>
     </form>

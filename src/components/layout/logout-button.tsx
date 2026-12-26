@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { LogoutIcon } from "@/components/ui/icons";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 
 export function LogoutButton() {
@@ -8,7 +9,7 @@ export function LogoutButton() {
 
   return (
     <button
-      className="text-sm text-slate-600 underline-offset-2 hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 text-base font-semibold text-ink hover:bg-page"
       type="button"
       onClick={async () => {
         const supabase = createBrowserSupabase();
@@ -17,6 +18,7 @@ export function LogoutButton() {
         router.refresh();
       }}
     >
+      <LogoutIcon className="h-5 w-5" />
       로그아웃
     </button>
   );

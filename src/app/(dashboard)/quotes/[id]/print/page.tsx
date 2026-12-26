@@ -35,14 +35,14 @@ export default function QuotePrintPage({ params }: { params: Promise<{ id: strin
     };
   }, [id]);
 
-  if (error) return <p className="text-red-700">{error}</p>;
-  if (!data) return <p>견적서를 준비하고 있습니다.</p>;
+  if (error) return <p className="text-base text-red-700">{error}</p>;
+  if (!data) return <p className="text-base">견적서를 준비하고 있습니다.</p>;
 
   return (
-    <article className="mx-auto max-w-3xl bg-white p-6 text-slate-900">
+    <article className="mx-auto max-w-3xl rounded-2xl border border-line bg-white p-6 text-ink">
       <div className="no-print mb-4">
         <button
-          className="rounded-lg bg-sky-700 px-4 py-2 text-sm text-white"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-dark"
           type="button"
           onClick={() => window.print()}
         >
@@ -51,18 +51,18 @@ export default function QuotePrintPage({ params }: { params: Promise<{ id: strin
       </div>
       <header className="mb-6 flex justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">견적서</h1>
+          <h1 className="text-2xl font-bold">견적서</h1>
           <p>{data.organization.name}</p>
           <p>{data.organization.businessPhone}</p>
         </div>
-        <div className="text-right text-sm">
+        <div className="text-right text-base">
           <p>{data.customer?.name}</p>
           <p>{data.customer?.phone}</p>
           <p>{data.customer?.address}</p>
           <p>유효기간 {formatDate(data.quote.validUntil)}</p>
         </div>
       </header>
-      <table className="w-full text-sm">
+      <table className="w-full text-base">
         <thead>
           <tr className="border-b text-left">
             <th className="py-2">항목</th>
@@ -84,7 +84,7 @@ export default function QuotePrintPage({ params }: { params: Promise<{ id: strin
       </table>
       <p className="mt-3 text-right">추가 요금 {formatWon(data.quote.extraAmount)}</p>
       <p className="text-right text-lg font-semibold">합계 {formatWon(data.quote.totalAmount)}</p>
-      {data.quote.memo ? <p className="mt-6 whitespace-pre-wrap text-sm">{data.quote.memo}</p> : null}
+      {data.quote.memo ? <p className="mt-6 whitespace-pre-wrap text-base">{data.quote.memo}</p> : null}
     </article>
   );
 }

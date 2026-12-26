@@ -1,8 +1,9 @@
-import Link from "next/link";
+import { CalendarIcon } from "@/components/ui/icons";
+import { EmptyState, ListCard, PageHeader, SecondaryLink, StatusBadge } from "@/components/ui/page";
 import { listAppointments } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
-import { formatDateTime } from "@/lib/utils/format";
-import { appointmentStatusLabels } from "@/types/domain";
+import { formatDate, formatDateTime } from "@/lib/utils/format";
+import { appointmentStatusLabels, type AppointmentStatus } from "@/types/domain";
 
 function shiftDate(day: string, days: number) {
   const [year, month, date] = day.split("-").map(Number);
@@ -17,6 +18,12 @@ function seoulToday() {
     day: "2-digit",
   }).format(new Date());
 }
+
+const appointmentTones: Record<AppointmentStatus, "neutral" | "brand" | "warn" | "danger"> = {
+  confirmed: "brand",
+  completed: "neutral",
+  cancelled: "danger",
+};
 
 export default async function AppointmentsPage({
   searchParams,
@@ -39,35 +46,44 @@ export default async function AppointmentsPage({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">예약</h1>
-        <div className="flex gap-3 text-sm">
-          <Link href="/appointments/history">예약 조회</Link>
-          <Link href={`/appointments?from=${shiftDate(fromDay, -14)}`}>이전</Link>
-          <Link href={`/appointments?from=${shiftDate(fromDay, 14)}`}>다음</Link>
-        </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="예약"
+        description={`${formatDate(fromDay)}부터 2주 동안의 예약을 봅니다.`}
+        action={
+          <SecondaryLink href="/appointments/history">
+            <CalendarIcon className="h-5 w-5" />
+            예약 조회
+          </SecondaryLink>
+        }
+      />
+      <div className="grid grid-cols-2 gap-2">
+        <SecondaryLink href={`/appointments?from=${shiftDate(fromDay, -14)}`}>이전 2주</SecondaryLink>
+        <SecondaryLink href={`/appointments?from=${shiftDate(fromDay, 14)}`}>다음 2주</SecondaryLink>
       </div>
       {appointments.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-500">
-          이 기간의 예약이 없습니다. 수락된 견적에서 예약을 등록해 주세요.
-        </p>
+        <EmptyState>이 기간의 예약이 없습니다. 수락된 견적에서 예약을 등록해 주세요.</EmptyState>
       ) : (
         [...groups.entries()].map(([day, items]) => (
-          <section key={day} className="space-y-2">
-            <h2 className="text-sm font-medium text-slate-500">{day}</h2>
-            <ul className="space-y-2">
+          <section key={day} className="space-y-3">
+            <h2 className="text-lg font-bold text-ink">{formatDate(day)}</h2>
+            <ul className="space-y-3">
               {items.map((item) => (
-                <li key={item.id} className="rounded-xl border border-slate-200 bg-white p-4">
-                  <Link href={`/appointments/${item.id}`}>
-                    <p className="font-medium">
-                      {formatDateTime(item.startAt)} · {item.customerName}
+                <li key={item.id}>
+                  <ListCard href={`/appointments/${item.id}`}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-lg font-semibold">
+                        {item.customerName} · {formatDateTime(item.startAt)}
+                      </p>
+                      <StatusBadge tone={appointmentTones[item.status]}>
+                        {appointmentStatusLabels[item.status]}
+                      </StatusBadge>
+                    </div>
+                    <p className="mt-1 text-base text-muted">{item.address}</p>
+                    <p className="text-sm text-muted">
+                      담당 {item.assignedUserName} · 등록 {item.createdByName}
                     </p>
-                    <p className="text-sm text-slate-600">
-                      {item.address} · 담당 {item.assignedUserName} · 등록 {item.createdByName} ·{" "}
-                      {appointmentStatusLabels[item.status]}
-                    </p>
-                  </Link>
+                  </ListCard>
                 </li>
               ))}
             </ul>

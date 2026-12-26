@@ -1,8 +1,17 @@
-import Link from "next/link";
+import { PlusIcon, SearchIcon } from "@/components/ui/icons";
+import { EmptyState, ListCard, PageHeader, PrimaryLink, StatusBadge } from "@/components/ui/page";
 import { listInquiries } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/utils/format";
-import { inquiryStatusLabels } from "@/types/domain";
+import { inquiryStatusLabels, type InquiryStatus } from "@/types/domain";
+
+const inquiryTones: Record<InquiryStatus, "neutral" | "brand" | "warn" | "danger"> = {
+  new: "warn",
+  quoted: "brand",
+  scheduled: "brand",
+  done: "neutral",
+  cancelled: "danger",
+};
 
 export default async function InquiriesPage({
   searchParams,
@@ -14,48 +23,54 @@ export default async function InquiriesPage({
   const inquiries = await listInquiries(supabase, { search });
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">문의</h1>
-        <Link
-          href="/inquiries/new"
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-sky-700 px-4 py-2 text-sm font-medium text-white"
-        >
-          새 문의
-        </Link>
-      </div>
-      <form className="flex gap-2">
-        <input
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
-          name="search"
-          defaultValue={search}
-          placeholder="고객명 또는 전화번호"
-        />
+    <div className="space-y-5">
+      <PageHeader
+        title="문의"
+        description="고객 문의를 찾고, 새 문의를 등록합니다."
+        action={
+          <PrimaryLink href="/inquiries/new">
+            <PlusIcon className="h-5 w-5" />
+            새 문의
+          </PrimaryLink>
+        }
+      />
+      <form className="flex flex-col gap-2 sm:flex-row">
+        <label className="relative block flex-1">
+          <span className="sr-only">고객명 또는 전화번호</span>
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-muted" />
+          <input
+            className="min-h-12 w-full rounded-xl border border-line bg-white py-3 pr-4 pl-12 text-base text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+            name="search"
+            defaultValue={search}
+            placeholder="고객명 또는 전화번호"
+          />
+        </label>
         <button
-          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-white px-5 text-base font-semibold text-ink hover:bg-page"
           type="submit"
         >
           검색
         </button>
       </form>
       {inquiries.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-500">
-          표시할 문의가 없습니다. 새 문의를 등록해 주세요.
-        </p>
+        <EmptyState>표시할 문의가 없습니다. 새 문의를 등록해 주세요.</EmptyState>
       ) : (
         <ul className="space-y-3">
           {inquiries.map((inquiry) => (
-            <li key={inquiry.id} className="rounded-xl border border-slate-200 bg-white p-4">
-              <Link href={`/inquiries/${inquiry.id}`} className="block">
-                <p className="font-medium">
-                  {inquiry.customerName} · {inquiry.phone}
+            <li key={inquiry.id}>
+              <ListCard href={`/inquiries/${inquiry.id}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-lg font-semibold">{inquiry.customerName}</p>
+                  <StatusBadge tone={inquiryTones[inquiry.status]}>
+                    {inquiryStatusLabels[inquiry.status]}
+                  </StatusBadge>
+                </div>
+                <p className="mt-1 text-base text-muted">{inquiry.phone}</p>
+                <p className="text-base text-muted">{inquiry.address}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {inquiry.source} · {formatDateTime(inquiry.createdAt)}
                 </p>
-                <p className="text-sm text-slate-600">{inquiry.address}</p>
-                <p className="mt-1 text-sm text-slate-500">
-                  {inquiryStatusLabels[inquiry.status]} · {inquiry.source} ·{" "}
-                  {formatDateTime(inquiry.createdAt)}
-                </p>
-              </Link>
+              </ListCard>
             </li>
           ))}
         </ul>

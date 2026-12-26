@@ -118,7 +118,7 @@ export function QuoteEditor({
       ) : null}
       <div className="space-y-3">
         {lines.map((line, index) => (
-          <div key={line.key} className="grid gap-2 rounded-lg border border-slate-200 p-3 md:grid-cols-4">
+          <div key={line.key} className="grid gap-3 rounded-xl border border-line bg-page p-4 md:grid-cols-4">
             <Field label={`항목 ${index + 1}`}>
               <select
                 className={inputClass}
@@ -225,14 +225,14 @@ export function QuoteEditor({
           </select>
         </Field>
       ) : null}
-      <div className="rounded-lg bg-slate-50 p-3 text-sm">
+      <div className="rounded-xl bg-brand-soft p-4 text-base">
         {typeof preview === "string" ? (
           <p className="text-red-700">{preview}</p>
         ) : (
-          <p className="text-base font-semibold">합계 {formatWon(preview.totalAmount)}</p>
+          <p className="text-xl font-bold text-ink">합계 {formatWon(preview.totalAmount)}</p>
         )}
       </div>
-      <Button disabled={pending || selectable.length === 0} type="submit">
+      <Button disabled={pending || selectable.length === 0} type="submit" className="w-full sm:w-auto">
         {pending ? "저장 중" : "견적 저장"}
       </Button>
     </form>

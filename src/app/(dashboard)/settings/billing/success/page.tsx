@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { canManageOrganization } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
@@ -13,6 +12,7 @@ import {
 import { saveSubscription } from "@/lib/billing/subscription";
 import { chargeBillingKey, issueBillingKey, tossCustomerKey } from "@/lib/billing/toss";
 import { formatDateTime, formatWon } from "@/lib/utils/format";
+import { Card, PrimaryLink } from "@/components/ui/page";
 
 function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
@@ -118,15 +118,12 @@ export default async function BillingSuccessPage({
 
 function BillingResult({ title, description }: { title: string; description: string }) {
   return (
-    <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-6 text-center">
-      <h1 className="text-2xl font-semibold text-slate-900">{title}</h1>
-      <p className="mt-3 text-sm text-slate-600">{description}</p>
-      <Link
-        href="/settings/billing"
-        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-sky-700 px-5 text-sm font-semibold text-white hover:bg-sky-800"
-      >
-        구독 결제로 돌아가기
-      </Link>
-    </div>
+    <Card className="mx-auto max-w-lg text-center">
+      <h1 className="text-2xl font-bold text-ink">{title}</h1>
+      <p className="mt-3 text-base text-muted">{description}</p>
+      <div className="mt-6 flex justify-center">
+        <PrimaryLink href="/settings/billing">구독 결제로 돌아가기</PrimaryLink>
+      </div>
+    </Card>
   );
 }

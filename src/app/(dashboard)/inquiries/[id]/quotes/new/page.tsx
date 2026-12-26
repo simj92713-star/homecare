@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { QuoteEditor } from "@/components/quotes/quote-editor";
+import { Card, PageHeader } from "@/components/ui/page";
 import { getInquiry, listPriceItems } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -15,14 +16,14 @@ export default async function NewQuotePage({
   const priceItems = await listPriceItems(supabase);
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">견적 작성</h1>
-      <p className="text-sm text-slate-600">
-        {inquiry.customerName} · {inquiry.address}
-      </p>
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="space-y-5">
+      <PageHeader
+        title="견적 작성"
+        description={`${inquiry.customerName} · ${inquiry.address}`}
+      />
+      <Card>
         <QuoteEditor inquiryId={inquiry.id} priceItems={priceItems} />
-      </div>
+      </Card>
     </div>
   );
 }
