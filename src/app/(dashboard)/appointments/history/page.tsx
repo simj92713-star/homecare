@@ -37,13 +37,15 @@ export default async function AppointmentLookupPage({
   const userId = uuidPattern.test(member) ? member : "";
 
   const supabase = await createServerSupabase();
-  const members = await listMembers(supabase);
-  const lookup = await listAppointmentLookup(supabase, {
-    userId: userId || undefined,
-    fromDate,
-    toDate,
-    search,
-  });
+  const [members, lookup] = await Promise.all([
+    listMembers(supabase),
+    listAppointmentLookup(supabase, {
+      userId: userId || undefined,
+      fromDate,
+      toDate,
+      search,
+    }),
+  ]);
 
   const groups = new Map<string, typeof lookup.items>();
   for (const item of lookup.items) {

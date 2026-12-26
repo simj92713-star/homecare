@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { AppointmentForm } from "@/components/appointments/appointment-form";
 import { Card, PageHeader } from "@/components/ui/page";
+import { getAuth } from "@/lib/auth/session";
 import { getQuote, listMembers } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -12,14 +13,15 @@ export default async function NewAppointmentPage({
   const { inquiryId, quoteId } = await searchParams;
   if (!inquiryId || !quoteId) notFound();
   const supabase = await createServerSupabase();
-  const result = await getQuote(supabase, quoteId);
+  const [result, members, auth] = await Promise.all([
+    getQuote(supabase, quoteId),
+    listMembers(supabase),
+    getAuth(),
+  ]);
   if (!result || result.quote.inquiryId !== inquiryId || result.quote.status !== "accepted") {
     notFound();
   }
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const members = await listMembers(supabase);
+  const userId = "reason" in auth ? "" : auth.user.id;
 
   return (
     <div className="space-y-5">
@@ -32,7 +34,7 @@ export default async function NewAppointmentPage({
           inquiryId={inquiryId}
           quoteId={quoteId}
           members={members}
-          defaultAssigneeId={user?.id ?? members[0]?.id ?? ""}
+          defaultAssigneeId={userId || members[0]?.id || ""}
         />
       </Card>
     </div>

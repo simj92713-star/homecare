@@ -1,6 +1,6 @@
 import { fromSupabaseError, jsonError, zodError } from "@/lib/api/http";
 import { requireUser } from "@/lib/auth/session";
-import { listAppointments } from "@/lib/data/queries";
+import { getAppointment } from "@/lib/data/queries";
 import { appointmentSchema } from "@/lib/validations/schemas";
 
 type Context = { params: Promise<{ id: string }> };
@@ -9,7 +9,7 @@ export async function PATCH(request: Request, context: Context) {
   const auth = await requireUser();
   if ("error" in auth && auth.error) return auth.error;
   const { id } = await context.params;
-  const existing = (await listAppointments(auth.supabase, {})).find((item) => item.id === id);
+  const existing = await getAppointment(auth.supabase, id);
   if (!existing) return jsonError(404, "대상을 찾을 수 없습니다.");
 
   const parsed = appointmentSchema.safeParse(await request.json().catch(() => null));
@@ -28,6 +28,6 @@ export async function PATCH(request: Request, context: Context) {
   });
   if (error) return fromSupabaseError(error);
 
-  const appointment = (await listAppointments(auth.supabase, {})).find((item) => item.id === id);
+  const appointment = await getAppointment(auth.supabase, id);
   return Response.json({ appointment });
 }

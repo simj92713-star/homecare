@@ -11,9 +11,11 @@ export default async function NewQuotePage({
 }) {
   const { id } = await params;
   const supabase = await createServerSupabase();
-  const inquiry = await getInquiry(supabase, id);
+  const [inquiry, priceItems] = await Promise.all([
+    getInquiry(supabase, id),
+    listPriceItems(supabase),
+  ]);
   if (!inquiry) notFound();
-  const priceItems = await listPriceItems(supabase);
 
   return (
     <div className="space-y-5">

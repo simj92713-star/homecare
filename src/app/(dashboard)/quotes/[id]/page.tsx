@@ -14,9 +14,11 @@ export default async function QuotePage({
 }) {
   const { id } = await params;
   const supabase = await createServerSupabase();
-  const result = await getQuote(supabase, id);
+  const [result, priceItems] = await Promise.all([
+    getQuote(supabase, id),
+    listPriceItems(supabase),
+  ]);
   if (!result) notFound();
-  const priceItems = await listPriceItems(supabase);
   const shown = displayQuoteStatus(result.quote);
 
   return (

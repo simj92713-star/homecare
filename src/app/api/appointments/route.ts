@@ -1,6 +1,6 @@
 import { fromSupabaseError, zodError } from "@/lib/api/http";
 import { requireUser } from "@/lib/auth/session";
-import { listAppointments } from "@/lib/data/queries";
+import { getAppointment, listAppointments } from "@/lib/data/queries";
 import { appointmentSchema } from "@/lib/validations/schemas";
 
 export async function GET(request: Request) {
@@ -39,7 +39,6 @@ export async function POST(request: Request) {
   });
   if (error) return fromSupabaseError(error);
 
-  const appointments = await listAppointments(auth.supabase, {});
-  const appointment = appointments.find((item) => item.id === (data as { id: string }).id);
+  const appointment = await getAppointment(auth.supabase, (data as { id: string }).id);
   return Response.json({ appointment, overlapWarning: false }, { status: 201 });
 }

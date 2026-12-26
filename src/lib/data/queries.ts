@@ -351,18 +351,42 @@ export async function listAppointments(
   }
   if (error) throw error;
 
-  return ((data ?? []) as Array<Record<string, unknown>>).map((row) => {
-    const inquiry = asObject(
-      row.inquiries as
-        | { customers: CustomerRow | CustomerRow[] | null }
-        | { customers: CustomerRow | CustomerRow[] | null }[]
-        | null,
-    );
-    return mapAppointment(
-      row as Parameters<typeof mapAppointment>[0],
-      asObject(inquiry?.customers ?? null),
-    );
-  });
+  return ((data ?? []) as Array<Record<string, unknown>>).map(mapAppointmentListRow);
+}
+
+function mapAppointmentListRow(row: Record<string, unknown>): Appointment {
+  const inquiry = asObject(
+    row.inquiries as
+      | { customers: CustomerRow | CustomerRow[] | null }
+      | { customers: CustomerRow | CustomerRow[] | null }[]
+      | null,
+  );
+  return mapAppointment(
+    row as Parameters<typeof mapAppointment>[0],
+    asObject(inquiry?.customers ?? null),
+  );
+}
+
+export async function getAppointment(supabase: SupabaseClient, id: string) {
+  const primary = await supabase
+    .from("appointments")
+    .select(appointmentListSelect)
+    .eq("id", id)
+    .maybeSingle();
+  let data: unknown = primary.data;
+  let error = primary.error;
+  if (error && isMissingHistorySchema(error)) {
+    const legacy = await supabase
+      .from("appointments")
+      .select(appointmentListSelectLegacy)
+      .eq("id", id)
+      .maybeSingle();
+    data = legacy.data;
+    error = legacy.error;
+  }
+  if (error) throw error;
+  if (!data) return null;
+  return mapAppointmentListRow(data as Record<string, unknown>);
 }
 
 export async function listAppointmentEvents(

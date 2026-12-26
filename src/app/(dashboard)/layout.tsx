@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { AppNav } from "@/components/layout/app-nav";
 import { LogoutButton } from "@/components/layout/logout-button";
 import { BrandMark } from "@/components/ui/icons";
-import { createServerSupabase, hasSupabaseEnv } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/auth/session";
+import { hasSupabaseEnv } from "@/lib/supabase/server";
 
 export default async function DashboardLayout({
   children,
@@ -13,22 +14,8 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
-  const supabase = await createServerSupabase();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-
-  const { data: profile } = await supabase
-    .from("users")
-    .select("name, organizations(name)")
-    .eq("id", user.id)
-    .maybeSingle();
-  if (!profile) redirect("/login");
-
-  const organization = Array.isArray(profile.organizations)
-    ? profile.organizations[0]
-    : profile.organizations;
+  const auth = await getAuth();
+  if ("reason" in auth) redirect("/login");
 
   return (
     <div className="min-h-full bg-page">
@@ -37,8 +24,8 @@ export default async function DashboardLayout({
           <div className="flex min-w-0 items-center gap-3">
             <BrandMark />
             <div className="min-w-0">
-              <p className="truncate text-sm text-muted">{organization?.name ?? "업체"}</p>
-              <p className="truncate text-lg font-bold text-ink">{profile.name}</p>
+              <p className="truncate text-sm text-muted">{auth.profile.organizationName || "업체"}</p>
+              <p className="truncate text-lg font-bold text-ink">{auth.profile.name}</p>
             </div>
           </div>
           <LogoutButton />

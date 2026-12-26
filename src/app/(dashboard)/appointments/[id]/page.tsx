@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { AppointmentForm } from "@/components/appointments/appointment-form";
 import { MapPinIcon } from "@/components/ui/icons";
 import { Card, PageHeader, StatusBadge } from "@/components/ui/page";
-import { listAppointments, listMembers } from "@/lib/data/queries";
+import { getAppointment, listMembers } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { appointmentStatusLabels } from "@/types/domain";
 
@@ -13,9 +13,11 @@ export default async function AppointmentPage({
 }) {
   const { id } = await params;
   const supabase = await createServerSupabase();
-  const appointment = (await listAppointments(supabase, {})).find((item) => item.id === id);
+  const [appointment, members] = await Promise.all([
+    getAppointment(supabase, id),
+    listMembers(supabase),
+  ]);
   if (!appointment) notFound();
-  const members = await listMembers(supabase);
 
   return (
     <div className="space-y-5">
