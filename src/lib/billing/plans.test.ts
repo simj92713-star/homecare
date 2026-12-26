@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { billedAmount, displayMonthlyPrice, nextBillingAt, planById } from "./plans.ts";
+import {
+  billedAmount,
+  displayMonthlyPrice,
+  freePlan,
+  nextBillingAt,
+  planById,
+} from "./plans.ts";
+
+test("free plan stays at three inquiries", () => {
+  assert.equal(freePlan.monthlyPrice, 0);
+  assert.equal(freePlan.usageLabel, "문의 3건까지");
+});
 
 test("PRO prices match the monthly and yearly offers", () => {
   const pro = planById("pro");

@@ -1,5 +1,9 @@
 export type BillingPeriod = "monthly" | "yearly";
 export type PlanId = "pro" | "unlimited";
+export type UsagePlanId = "free" | PlanId;
+
+export const FREE_INQUIRY_LIMIT = 3;
+export const PRO_MONTHLY_INQUIRY_LIMIT = 10;
 
 export type SubscriptionPlan = {
   id: PlanId;
@@ -11,24 +15,36 @@ export type SubscriptionPlan = {
   features: string[];
 };
 
+export const freePlan = {
+  id: "free" as const,
+  name: "무료",
+  usageLabel: "문의 3건까지",
+  monthlyPrice: 0,
+  features: [
+    "새 문의 3건까지",
+    "단가표·사진·견적·예약·인쇄 사용",
+    "한도 이후에도 기존 기록 조회",
+  ],
+};
+
 export const subscriptionPlans: SubscriptionPlan[] = [
   {
     id: "pro",
     name: "PRO",
-    usageLabel: "월 10회 사용",
+    usageLabel: "월 문의 10건",
     monthlyPrice: 19900,
     yearlyMonthlyPrice: 16500,
     yearlyPrice: 19900 * 10,
-    features: ["월 10회 사용", "문의·견적·예약 관리", "연간 결제 시 2개월 무료"],
+    features: ["매월 새 문의 10건", "문의·견적·예약 관리", "연간 결제 시 2개월 무료"],
   },
   {
     id: "unlimited",
     name: "무제한",
-    usageLabel: "무제한 사용",
+    usageLabel: "문의 제한 없음",
     monthlyPrice: 49000,
     yearlyMonthlyPrice: 40800,
     yearlyPrice: 49000 * 10,
-    features: ["사용 횟수 제한 없음", "문의·견적·예약 관리", "연간 결제 시 2개월 무료"],
+    features: ["문의 등록 제한 없음", "문의·견적·예약 관리", "연간 결제 시 2개월 무료"],
   },
 ];
 

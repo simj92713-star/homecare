@@ -1,5 +1,6 @@
-import { fromSupabaseError, zodError } from "@/lib/api/http";
+import { fromSupabaseError, jsonError, zodError } from "@/lib/api/http";
 import { requireUser } from "@/lib/auth/session";
+import { getInquiryUsage } from "@/lib/billing/usage";
 import { getInquiry, listInquiries } from "@/lib/data/queries";
 import { inquirySchema } from "@/lib/validations/schemas";
 
@@ -24,6 +25,11 @@ export async function POST(request: Request) {
   if ("error" in auth && auth.error) return auth.error;
   const parsed = inquirySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
+
+  const usage = await getInquiryUsage(auth.supabase);
+  if (usage && !usage.canCreate) {
+    return jsonError(402, usage.blockMessage ?? "문의 등록 한도를 초과했습니다.");
+  }
 
   const { data, error } = await auth.supabase.rpc("save_inquiry", {
     p_inquiry_id: null,

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   billedAmount,
   displayMonthlyPrice,
+  freePlan,
   nextBillingAt,
   planById,
   subscriptionPlans,
@@ -12,6 +13,7 @@ import {
   type PlanId,
 } from "@/lib/billing/plans";
 import type { PublicSubscription } from "@/lib/billing/subscription";
+import { usageSummary, type InquiryUsage } from "@/lib/billing/usage";
 import { Spinner } from "@/components/ui/loading";
 import { formatDateTime, formatWon } from "@/lib/utils/format";
 
@@ -21,6 +23,7 @@ type SubscriptionPlansProps = {
   customerName: string;
   customerEmail?: string;
   subscription: PublicSubscription | null;
+  usage: InquiryUsage | null;
 };
 
 export function SubscriptionPlans({
@@ -29,6 +32,7 @@ export function SubscriptionPlans({
   customerName,
   customerEmail,
   subscription,
+  usage,
 }: SubscriptionPlansProps) {
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
   const [planId, setPlanId] = useState<PlanId>("pro");
@@ -98,9 +102,21 @@ export function SubscriptionPlans({
           요금제를 선택하세요
         </h1>
         <p className="mt-2 text-base text-muted">
-          카드를 한 번 등록하면 선택한 주기마다 자동으로 결제됩니다.
+          무료는 문의 3건까지입니다. 카드를 한 번 등록하면 선택한 주기마다 자동으로 결제됩니다.
         </p>
       </div>
+
+      {usage ? (
+        <section className="mt-6 rounded-2xl border border-line bg-white p-6">
+          <h2 className="text-lg font-bold text-ink">현재 이용</h2>
+          <p className="mt-3 text-base font-semibold text-ink">{usageSummary(usage)}</p>
+          <p className="mt-1 text-base text-muted">
+            {usage.planId === "free"
+              ? "결제 전에는 새 문의 3건까지 등록할 수 있습니다."
+              : "문의 1건이 1회입니다. 견적과 예약은 추가로 세지 않습니다."}
+          </p>
+        </section>
+      ) : null}
 
       {subscription && activePlan ? (
         <section className="mt-6 rounded-2xl border border-line bg-white p-6">
@@ -190,7 +206,26 @@ export function SubscriptionPlans({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <section className="rounded-2xl border border-line bg-white p-6">
+          <p className="text-xl font-bold text-ink">{freePlan.name}</p>
+          <p className="mt-1 text-base text-muted">{freePlan.usageLabel}</p>
+          <p className="mt-6 text-3xl font-bold tracking-tight text-ink">
+            {formatWon(freePlan.monthlyPrice)}
+            <span className="ml-1 text-base font-normal text-muted">/월</span>
+          </p>
+          <p className="mt-1 text-base text-muted">카드 등록 없이 시작</p>
+          <ul className="mt-5 space-y-2 text-base text-ink">
+            {freePlan.features.map((feature) => (
+              <li key={feature} className="flex gap-2">
+                <span className="text-brand" aria-hidden>
+                  ✓
+                </span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
         {subscriptionPlans.map((item) => {
           const selected = item.id === planId;
           const monthly = displayMonthlyPrice(item, period);

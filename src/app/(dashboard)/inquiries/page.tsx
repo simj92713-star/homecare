@@ -1,6 +1,8 @@
+import { UsageBanner } from "@/components/billing/usage-banner";
 import { PlusIcon, SearchIcon } from "@/components/ui/icons";
 import { EmptyState, ListCard, PageHeader, PrimaryLink, StatusBadge } from "@/components/ui/page";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { getInquiryUsage } from "@/lib/billing/usage";
 import { listInquiries } from "@/lib/data/queries";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/utils/format";
@@ -21,7 +23,11 @@ export default async function InquiriesPage({
 }) {
   const { search = "" } = await searchParams;
   const supabase = await createServerSupabase();
-  const inquiries = await listInquiries(supabase, { search });
+  const [inquiries, usage] = await Promise.all([
+    listInquiries(supabase, { search }),
+    getInquiryUsage(supabase),
+  ]);
+  const canCreate = usage?.canCreate ?? true;
 
   return (
     <div className="space-y-5">
@@ -29,12 +35,17 @@ export default async function InquiriesPage({
         title="문의"
         description="고객 문의를 찾고, 새 문의를 등록합니다."
         action={
-          <PrimaryLink href="/inquiries/new">
-            <PlusIcon className="h-5 w-5" />
-            새 문의
-          </PrimaryLink>
+          canCreate ? (
+            <PrimaryLink href="/inquiries/new">
+              <PlusIcon className="h-5 w-5" />
+              새 문의
+            </PrimaryLink>
+          ) : (
+            <PrimaryLink href="/settings/billing">요금제 보기</PrimaryLink>
+          )
         }
       />
+      <UsageBanner usage={usage} />
       <form className="flex flex-col gap-2 sm:flex-row">
         <label className="relative block flex-1">
           <span className="sr-only">고객명 또는 전화번호</span>
@@ -51,7 +62,11 @@ export default async function InquiriesPage({
         </SubmitButton>
       </form>
       {inquiries.length === 0 ? (
-        <EmptyState>표시할 문의가 없습니다. 새 문의를 등록해 주세요.</EmptyState>
+        <EmptyState>
+          {canCreate
+            ? "표시할 문의가 없습니다. 새 문의를 등록해 주세요."
+            : "표시할 문의가 없습니다."}
+        </EmptyState>
       ) : (
         <ul className="space-y-3">
           {inquiries.map((inquiry) => (

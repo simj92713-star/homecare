@@ -32,6 +32,9 @@ export function fromSupabaseError(error: { message?: string; code?: string }) {
   if (error.code === "P0002" || text.includes("찾을 수 없습니다")) {
     return jsonError(404, appMessage ?? "대상을 찾을 수 없습니다.");
   }
+  if (appMessage?.includes("구독해 주세요") || appMessage?.includes("한도")) {
+    return jsonError(402, appMessage);
+  }
   if (appMessage) return jsonError(400, appMessage);
   return jsonError(400, "요청을 처리하지 못했습니다.");
 }

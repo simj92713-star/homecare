@@ -14,12 +14,13 @@ export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
   const isAuthPage = authPaths.some((path) => pathname.startsWith(path));
+  const isPublicPage = pathname === "/" || isAuthPage;
 
   if (!user && pathname.startsWith("/api")) {
     return response;
   }
 
-  if (!user && !isAuthPage) {
+  if (!user && !isPublicPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     const redirect = NextResponse.redirect(url);
@@ -29,7 +30,7 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
 
-  if (user && isAuthPage && pathname !== "/reset-password") {
+  if (user && (pathname === "/" || (isAuthPage && pathname !== "/reset-password"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     const redirect = NextResponse.redirect(url);

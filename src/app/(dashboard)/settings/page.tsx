@@ -37,7 +37,7 @@ export default async function SettingsPage() {
           href="/settings/billing"
           icon={<CardIcon className="h-5 w-5" />}
           title="정기 구독"
-          description="요금제와 카드 결제를 확인합니다."
+          description="무료 3건, PRO 월 10건, 무제한 요금제를 확인합니다."
         />
       </div>
     </div>

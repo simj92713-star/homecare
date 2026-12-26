@@ -11,7 +11,7 @@ const notoSansKr = Noto_Sans_KR({
 
 export const metadata: Metadata = {
   title: "홈케어 견적·예약",
-  description: "에어컨 청소·설치 업체의 문의, 견적, 예약을 관리합니다.",
+  description: "에어컨 청소·설치 업체가 문의, 견적, 예약을 한곳에서 관리합니다.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

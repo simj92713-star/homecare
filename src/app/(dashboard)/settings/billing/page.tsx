@@ -4,6 +4,7 @@ import { canManageOrganization } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { renewSubscriptionIfDue } from "@/lib/billing/subscription";
 import { tossCustomerKey } from "@/lib/billing/toss";
+import { getInquiryUsage } from "@/lib/billing/usage";
 
 export default async function BillingPage() {
   const auth = await requireUser();
@@ -13,6 +14,7 @@ export default async function BillingPage() {
     name: auth.profile.name,
     email: auth.user.email,
   });
+  const usage = await getInquiryUsage(auth.supabase);
 
   return (
     <SubscriptionPlans
@@ -21,6 +23,7 @@ export default async function BillingPage() {
       customerName={auth.profile.name}
       customerEmail={auth.user.email}
       subscription={subscription}
+      usage={usage}
     />
   );
 }
