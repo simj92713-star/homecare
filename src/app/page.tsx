@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { BrandMark, CalendarIcon, InboxIcon, PriceIcon } from "@/components/ui/icons";
 import { PrimaryLink, SecondaryLink } from "@/components/ui/page";
 
@@ -85,12 +86,19 @@ export default function HomePage() {
           처음에는 문의 3건까지 무료입니다. 더 쓰려면 PRO는 월 19,900원, 무제한은 월
           49,000원입니다.
         </p>
-        <p className="mt-3">
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <Link href="/refund" className="text-base font-semibold text-brand-dark underline">
             환불 정책
           </Link>
+          <Link href="/terms" className="text-base font-semibold text-brand-dark underline">
+            이용약관
+          </Link>
+          <Link href="/privacy" className="text-base font-semibold text-brand-dark underline">
+            개인정보 처리방침
+          </Link>
         </p>
       </section>
+      <SiteFooter />
     </main>
   );
 }

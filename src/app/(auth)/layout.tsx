@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/layout/site-footer";
 import { BrandMark } from "@/components/ui/icons";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(27,42,36,0.04)]">
         {children}
       </section>
+      <SiteFooter />
     </main>
   );
 }

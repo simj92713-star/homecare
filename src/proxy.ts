@@ -2,7 +2,20 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/update-session";
 
 const authPaths = ["/login", "/signup", "/reset-password"];
-const publicPaths = ["/", "/refund"];
+const publicPaths = ["/", "/refund", "/privacy", "/terms"];
+const protectedPrefixes = [
+  "/dashboard",
+  "/inquiries",
+  "/quotes",
+  "/appointments",
+  "/settings",
+];
+
+function isProtectedPath(pathname: string) {
+  return protectedPrefixes.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+}
 
 export async function proxy(request: NextRequest) {
   if (
@@ -21,7 +34,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (!user && !isPublicPage) {
+  if (!user && isProtectedPath(pathname) && !isPublicPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     const redirect = NextResponse.redirect(url);

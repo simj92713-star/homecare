@@ -140,11 +140,19 @@ export function SignupForm() {
         </Link>
       </p>
       <p className="text-base text-muted">
-        유료 구독 전에{" "}
+        가입 전에{" "}
+        <Link className="font-semibold text-brand-dark underline" href="/terms">
+          이용약관
+        </Link>
+        과{" "}
+        <Link className="font-semibold text-brand-dark underline" href="/privacy">
+          개인정보 처리방침
+        </Link>
+        을 확인해 주세요. 유료 구독 전에는{" "}
         <Link className="font-semibold text-brand-dark underline" href="/refund">
           환불 정책
         </Link>
-        을 확인해 주세요.
+        도 확인해 주세요.
       </p>
     </form>
   );

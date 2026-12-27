@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { BrandMark } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
@@ -99,6 +100,7 @@ export default function RefundPolicyPage() {
           </section>
         ))}
       </div>
+      <SiteFooter />
     </main>
   );
 }
